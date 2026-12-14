@@ -115,6 +115,7 @@ const C = {
   s15:{n:'蝴蝶式内收肌', d:'30 秒', s:['坐地，脚掌相对，膝盖向两边打开。','双手握住脚，背挺直。','用手肘轻轻把膝盖往下压。','停 30 秒。'], f:'大腿内侧。', tip:'别用蛮力压；腰不好就靠墙坐。'},
   s16:{n:'臀部仰卧拉伸', d:'每侧 30 秒', s:['仰卧，一条腿屈膝踩地。','另一条腿的脚踝搭在对侧膝盖上。','双手抱住下面那条腿的大腿后侧，往胸口拉。','头肩落地，停 30 秒，换边。'], f:'臀部外侧。', tip:'脖子放松，别抬头。'},
   s17:{n:'婴儿式', d:'30 秒', s:['跪坐，屁股往脚跟坐。','上身向前趴，双手往前伸。','额头贴地，慢慢呼吸。','停 30 秒。'], f:'背、肩、腰放松。', tip:'膝盖不适就在屁股下垫枕头。'},
+  p1:{n:'收下巴（靠墙）', d:'5 秒 × 10 次', s:['背靠墙站直，后脑、上背、屁股贴墙，眼睛平视前方。','下巴慢慢往后收，像在挤双下巴，感觉后颈被拉长。','保持 5 秒（正常呼吸），再慢慢放松。','做 10 次；办公室坐着也能做。'], f:'脖子后侧和下巴底下有轻微紧绷。', tip:'别低头！是后脑勺沿墙往上“贴”，不是往下看。'},
   s18:{n:'颈侧拉伸', d:'每侧 15 秒', s:['坐直，右手轻放头顶左侧。','头慢慢往右倒，左肩自然下沉。','停 15 秒，换边。'], f:'脖子侧面。', tip:'别绕圈，手要轻。'}
 };
 
@@ -125,7 +126,8 @@ const PARTS = {
   biceps:  {label:'二头', mob:['j10','j11'],    act:['a6'],                 reh:['r4'],      st:['s7','s9']},
   triceps: {label:'三头', mob:['j10','j1'],     act:['a7'],                 reh:['r5'],      st:['s8','s9']},
   legs:    {label:'腿',   mob:['j7','j9','j6'], act:['a8','a10','a12'],     reh:['r6','r7'], st:['s10','s11','s13','s14']},
-  glutes:  {label:'臀',   mob:['j7','j8'],      act:['a9','a11','a10'],     reh:['r7'],      st:['s12','s15','s16']}
+  glutes:  {label:'臀',   mob:['j7','j8'],      act:['a9','a11','a10'],     reh:['r7'],      st:['s12','s15','s16']},
+  posture: {label:'体态', mob:['j4','j6'],      act:['a3','a4'],            reh:['p1'],      st:['s1','s5']}
 };
 
 const PRESETS = [
@@ -136,6 +138,7 @@ const PRESETS = [
   {k:'三头', p:['triceps']},
   {k:'腿', p:['legs']},
   {k:'臀腿', p:['glutes','legs']},
+  {k:'体态', p:['posture']},
   {k:'核心', p:['core']}
 ];
 
@@ -155,7 +158,7 @@ let dayPool = null;
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function pick(a,n){ return shuffle(a).slice(0,Math.min(n,a.length)); }
 function body(x,id){
-  const shots = id ? `<div class="shots"><img src="gif/${id}.gif" loading="lazy" alt="${x.n}"></div>` : '';
+  const shots = (id && id!=='p1') ? `<div class="shots"><img src="gif/${id}.gif" loading="lazy" alt="${x.n}"></div>` : '';
   return shots + `<ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol>`
     + (x.f?`<div class="feel">✅ 应该感觉：${x.f}</div>`:'')
     + (x.tip?`<div class="tip">⚠️ ${x.tip}</div>`:'');
