@@ -9,222 +9,210 @@
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0; background: #0d0d10; color: #ececf0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
-    padding: 16px 14px 70px; line-height: 1.65; font-size: 16px;
-  }
-  h1 { font-size: 19px; margin: 2px 0 4px; letter-spacing: .5px; }
-  .sub { color: #8b8b96; font-size: 13px; margin-bottom: 14px; }
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 16px; }
-  .tabs button {
-    padding: 10px 4px; border-radius: 11px; border: 1px solid #26262c;
-    background: #16161a; color: #b9b9c2; font-size: 13.5px; font-weight: 600;
-  }
-  .tabs button.on { background: #f0d9a8; color: #17171a; border-color: #f0d9a8; }
-  .bar { display: flex; justify-content: space-between; align-items: center; margin: 6px 2px 12px; }
-  .bar h2 { font-size: 15px; color: #f0d9a8; margin: 0; letter-spacing: .3px; }
-  .bar button {
-    border: 1px solid #33333c; background: #1a1a20; color: #cfcfd8;
-    padding: 6px 11px; border-radius: 9px; font-size: 13px;
-  }
-  .sec { font-size: 13px; color: #8b8b96; margin: 16px 0 8px; letter-spacing: .5px; }
-  details.item {
-    background: #16161a; border: 1px solid #23232b; border-radius: 13px;
-    margin-bottom: 9px; overflow: hidden;
-  }
-  details.item summary {
-    list-style: none; padding: 12px 14px; cursor: pointer;
-    display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
-  }
-  details.item summary::-webkit-details-marker { display: none; }
-  details.item summary b { font-size: 15.5px; }
-  details.item summary .dose { color: #f0d9a8; font-size: 13px; }
-  details.item summary::after { content: "+"; margin-left: auto; color: #6d6d78; font-size: 18px; }
-  details.item[open] summary::after { content: "–"; }
-  .body { padding: 0 14px 13px; color: #c6c6cf; font-size: 14.5px; }
-  .body p { margin: 0 0 6px; }
-  .tip { color: #8d8d98; font-size: 13.5px; border-top: 1px solid #23232b; padding-top: 8px; margin-top: 8px; }
-  .note { color: #85858f; font-size: 13px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #23232b; }
+  body { margin:0; background:#0d0d10; color:#ececf0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; padding:16px 14px 70px; line-height:1.65; font-size:16px; }
+  h1 { font-size:19px; margin:2px 0 4px; letter-spacing:.5px; }
+  .sub { color:#8b8b96; font-size:13px; margin-bottom:12px; }
+  .chips { display:flex; gap:7px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chips button { flex:0 0 auto; padding:8px 12px; border-radius:20px; border:1px solid #2a2a33; background:#15151a; color:#b9b9c2; font-size:13.5px; font-weight:600; }
+  .chips button.on { background:#f0d9a8; color:#17171a; border-color:#f0d9a8; }
+  .parts { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:4px 0 6px; }
+  .parts button { padding:9px 0; border-radius:10px; border:1px solid #26262c; background:#141419; color:#a9a9b4; font-size:14px; font-weight:600; }
+  .parts button.on { background:#2c2a20; color:#f0d9a8; border-color:#5a4f33; }
+  .hint { color:#6f6f7a; font-size:12.5px; margin:2px 2px 14px; }
+  .bar { display:flex; justify-content:space-between; align-items:center; margin:8px 2px 10px; }
+  .bar h2 { font-size:15px; color:#f0d9a8; margin:0; }
+  .bar button { border:1px solid #33333c; background:#1a1a20; color:#cfcfd8; padding:6px 11px; border-radius:9px; font-size:13px; }
+  .sec { font-size:13px; color:#8b8b96; margin:16px 0 8px; letter-spacing:.5px; }
+  details.item { background:#16161a; border:1px solid #23232b; border-radius:13px; margin-bottom:9px; overflow:hidden; }
+  details.item summary { list-style:none; padding:12px 14px; cursor:pointer; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  details.item summary::-webkit-details-marker { display:none; }
+  details.item summary b { font-size:15.5px; }
+  details.item summary .dose { color:#f0d9a8; font-size:13px; }
+  details.item summary::after { content:"+"; margin-left:auto; color:#6d6d78; font-size:18px; }
+  details.item[open] summary::after { content:"–"; }
+  .body { padding:0 14px 13px; color:#c6c6cf; font-size:14.5px; }
+  .body p { margin:0 0 6px; }
+  .tip { color:#8d8d98; font-size:13.5px; border-top:1px solid #23232b; padding-top:8px; margin-top:8px; }
+  .note { color:#85858f; font-size:13px; margin-top:20px; padding-top:14px; border-top:1px solid #23232b; }
+  .empty { color:#7c7c88; font-size:14px; padding:24px 4px; }
 </style>
 </head>
 <body>
 <h1>🏋️ 热身 · 拉伸速查</h1>
-<div class="sub">点开卡片看详细做法 · 每次可以「换一组」</div>
+<div class="sub">选部位，自动拼一套；常用练法一键选</div>
 
-<div class="tabs">
-  <button data-t="leg">腿日</button>
-  <button data-t="push">胸背日</button>
-  <button data-t="arm">肩+二头</button>
-  <button data-t="glute">臀腿日</button>
-  <button data-t="core">核心</button>
-  <button data-t="all">全部动作</button>
-</div>
+<div class="chips" id="chips"></div>
+<div class="parts" id="parts"></div>
+<div class="hint">可多选 1-3 个部位（再点一次取消）</div>
+
 <div id="view"></div>
 <div class="note">拉到「紧但不疼」就停，别弹震；练前只做动态，静态拉伸放练后。有痛感（膝、腰、肩）就停，换动作。</div>
 
 <script>
-const P = {
-  cardioLow: [
-    {n:'椭圆机', d:'5 分钟', how:'阻力 3-5，步频 50-60，手臂跟着推。', tip:'标准：微微出汗、还能正常说话。别踩到喘，腿会先累。'},
-    {n:'动感单车', d:'5 分钟', how:'座椅调到髋高，阻力低，踏频 80 左右，保持匀。', tip:'膝盖对准脚尖，别左右晃。'},
-    {n:'跑步机快走', d:'5 分钟', how:'坡度 2-4，速度 4.5-5.5，摆臂自然。', tip:'别抓着扶手，抓着就是走太快。'},
-    {n:'开合跳', d:'2×20 次', how:'落地轻，膝盖微屈缓冲，手臂过头。', tip:'膝盖别内扣；膝有不适就换成左右点步。'},
-    {n:'跳绳（轻）', d:'2×30 秒', how:'前脚掌落地，手腕摇绳，别大跳。', tip:'小腿有伤就不做，换快走。'}
-  ],
-  mobilityLow: [
-    {n:'髋绕环', d:'每侧 10 圈 · 正反各一遍', how:'扶器械站，抬腿屈膝约 90°，由前向外画最大圈再收回。', tip:'身体别跟着晃；圈要慢、要大，不是抬腿。'},
-    {n:'90/90 髋转换', d:'每侧 8 次', how:'坐地，前腿 90°、后腿 90°，左右交替翻转膝盖。', tip:'膝盖尽量贴地，翻不过去就用腰代了。'},
-    {n:'踝关节背屈', d:'每侧 10 次', how:'面对墙，脚尖离墙 10cm，膝盖往墙顶，脚跟不离地，碰墙停 1 秒。', tip:'碰不到墙说明活动度不够，把脚挪近再练。踝不够，深蹲会膝盖内扣。'},
-    {n:'最伟大拉伸', d:'每侧 6 次', how:'弓步前腿屈膝，同侧手肘落地，另一只手向天打开，再收回。', tip:'后腿伸直；慢一点，别做成俯卧撑。'},
-    {n:'弓步髋屈肌移动', d:'每侧 8 次', how:'弓步，后腿伸直，骨盆后倾，身体轻前移后回。', tip:'感觉大腿前侧根部；别塌腰。'},
-    {n:'猫牛式', d:'10 次', how:'四点跪姿，吸气塌腰抬头，呼气拱背低头，配呼吸。', tip:'慢，跟着呼吸；别只动腰不动胸椎。'},
-    {n:'胸椎开书式', d:'每侧 8 次', how:'侧躺屈膝，上侧手臂从头前画弧打开向后，眼睛跟手。', tip:'膝盖并住不动，只转胸椎。'},
-    {n:'侧弓步压腿', d:'每侧 8 次', how:'双脚宽站，重心左右移动，一侧腿伸直。', tip:'屁股往后坐，别膝盖前跪。'}
-  ],
-  activateLow: [
-    {n:'弹力带蚌式', d:'每侧 15 次', how:'侧躺屈膝 45°，脚跟并拢，弹力带套膝上，上侧膝盖打开，停 1 秒，慢回。', tip:'骨盆别后翻；感觉臀外侧，不是大腿前。'},
-    {n:'弹力带侧向走', d:'每侧 10 步', how:'弹力带套膝上或脚踝，半蹲，横向迈步，膝盖别内扣。', tip:'脚尖朝前；身体别上下起伏。'},
-    {n:'自重臀桥', d:'15 次', how:'仰卧屈膝，脚跟踩地，顶起至肩髋膝一线，顶点夹臀停 1-2 秒。', tip:'脚跟发力，别用腰硬顶；肚子微收。'},
-    {n:'单腿臀桥', d:'每侧 10 次', how:'一脚踩地，另一腿抱起或伸直，单侧顶髋。', tip:'骨盆保持水平；腰酸就减幅。'},
-    {n:'侧卧抬腿', d:'每侧 15 次', how:'侧躺，下腿微屈，上腿伸直向上抬，脚尖朝前，慢起慢落。', tip:'别转髋，别甩腿；幅度小也没关系。'},
-    {n:'徒手髋铰链', d:'10 次 ×2', how:'双脚髋宽，膝微屈固定，屁股往后推，背挺直，感到腘绳拉长再推回。', tip:'这是后推不是下蹲；手放髋上感受折叠。'},
-    {n:'提踵走', d:'20 步', how:'踮脚尖走，落地轻。', tip:'脚踝不稳就扶墙。'}
-  ],
-  rehearseLow: [
-    {n:'自重深蹲', d:'15 次', how:'双脚略宽肩，脚尖微外八，蹲到大腿接近平行，膝跟脚尖方向。', tip:'脚掌别离地；蹲到大腿平行即可。'},
-    {n:'器械倒蹬（空载）', d:'15 次', how:'躺好，腰贴靠垫，脚踩踏板中间偏下、与髋同宽，推起不锁死。', tip:'找轨迹和脚位；下放时屁股别卷起来。'},
-    {n:'哈克反向（轻）', d:'12 次', how:'背贴垫，肩顶肩垫，脚踩偏上，蹲到大腿平行。', tip:'脚别踩太靠下，膝压力大。'},
-    {n:'站姿提踵', d:'20 次', how:'脚跟抬起停 1 秒再落。', tip:'别弹；扶稳器械。'}
-  ],
-  stretchLow: [
-    {n:'股四头拉伸', d:'每侧 30 秒', how:'单手扶墙，另一手抓同侧脚踝往臀部带，膝盖并拢，骨盆略前顶。', tip:'膝盖别向外撇；感觉大腿前侧。'},
-    {n:'站姿腘绳肌拉伸', d:'每侧 30 秒', how:'一脚前一脚后，前腿伸直、脚尖回勾，屁股后坐，背挺直。', tip:'别弓背，弯的是髋不是腰。'},
-    {n:'坐姿臀肌拉伸（4 字）', d:'每侧 30 秒', how:'坐地一腿伸直，对侧脚踝架膝盖上，身体前倾。', tip:'感觉臀外侧；背尽量直。'},
-    {n:'靠墙小腿拉伸', d:'每侧 30 秒 ×2', how:'前脚掌踩墙脚跟落地，身体前压；再做一组微屈膝的。', tip:'直膝拉腓肠肌，屈膝拉比目鱼肌；脚跟别离地。'},
-    {n:'跪姿髋屈肌拉伸', d:'每侧 30 秒', how:'单膝跪，骨盆后倾（屁股夹紧），身体略前移。', tip:'骨盆后倾那一下最关键；别塌腰前顶。'},
-    {n:'蝴蝶式内收肌', d:'30 秒', how:'坐地脚掌相对，膝盖向两侧下压，背挺直。', tip:'手放膝盖上轻压，别用蛮力。'},
-    {n:'仰卧腘绳肌（带）', d:'每侧 30 秒', how:'仰卧一腿伸直上抬，双手或带子拉住脚踝后侧。', tip:'另一腿落地；肩别离地。'},
-    {n:'婴儿式', d:'30 秒', how:'跪坐向前趴，手臂伸远，额头贴地，呼吸放松。', tip:'放松背和肩；膝盖不适就垫枕头。'},
-    {n:'臀部仰卧拉伸', d:'每侧 30 秒', how:'仰卧屈膝，一条腿脚踝架对侧膝盖上，双手抱大腿后拉向胸口。', tip:'头肩落地；感觉臀部外侧。'}
-  ],
-  cardioUp: [
-    {n:'椭圆机', d:'4 分钟', how:'阻力 3-4，手臂一起推，找出汗感。', tip:'别握死扶手；只是升温。'},
-    {n:'划船机', d:'3 分钟', how:'腿-髋-手顺序发力，回程手-髋-腿，阻力 3-4。', tip:'腰别塌；慢一点更有效。'},
-    {n:'跑步机快走', d:'4 分钟', how:'坡度 2，速度 4.5，摆臂。', tip:'别抓扶手。'},
-    {n:'开合跳', d:'2×20 次', how:'落地轻，膝微屈。', tip:'穿鞋，别在硬地光脚跳。'}
-  ],
-  mobilityUp: [
-    {n:'肩绕环', d:'前后各 10 圈', how:'手臂自然下垂，小幅画圈，先前再后。', tip:'慢，别甩；幅度小一点也有效。'},
-    {n:'棒状肩绕环', d:'前后各 10 次', how:'双手宽握一根杆或弹力带，从头前绕到背后再绕回。', tip:'手臂尽量伸直；绕不过去就加宽握距。'},
-    {n:'弹力带外旋', d:'每侧 15 次', how:'手肘夹紧体侧屈 90°，小臂向外打开 45°，慢回。', tip:'手腕别下垂；感觉肩后侧，不是斜方。'},
-    {n:'弹力带内旋', d:'每侧 15 次', how:'手肘夹体侧，小臂由外向内转。', tip:'轻阻力；有痛就停。'},
-    {n:'胸椎开书式', d:'每侧 8 次', how:'侧躺屈膝，上侧手臂向后打开画弧，眼睛跟手。', tip:'膝盖并拢不动。'},
-    {n:'猫牛式', d:'10 次', how:'四点跪姿，吸气塌腰抬头，呼气拱背低头。', tip:'配呼吸，慢。'},
-    {n:'门框胸动态', d:'每侧 8 次', how:'手肘贴门框，身体轻前倾再回。', tip:'轻一点，别拉到痛。'},
-    {n:'颈部活动', d:'前后左右各 5 次', how:'低头、抬头、侧倾、转头，慢速小幅。', tip:'别大圈绕颈！'}
-  ],
-  activateUp: [
-    {n:'肩胛俯卧撑', d:'10 次', how:'俯卧撑起始位，手臂伸直，只让肩胛内收下压再撑开。', tip:'胳膊肘别弯；幅度很小。'},
-    {n:'肩胛后缩', d:'15 次', how:'站直，双臂下垂，肩胛往后往下夹，停 2 秒再放松。', tip:'别耸肩；只动肩胛。'},
-    {n:'弹力带面拉（轻）', d:'15 次', how:'滑轮约额头高，双手掌心朝外，拉向额头，末端大臂外旋。', tip:'手肘略抬，不耸肩；只做激活，别用大重量。'},
-    {n:'YTW 伸展', d:'每个字母 8 次', how:'俯身或靠墙，手臂依次摆成 Y、T、W，慢起慢落。', tip:'肩别耸；感受上背。'},
-    {n:'弹力带直臂下压', d:'15 次', how:'高位固定弹力带，手臂伸直往下压到体侧，背阔发力。', tip:'手肘别弯；别用身体压。'},
-    {n:'空手侧平举', d:'15 次', how:'手臂侧抬到肩高，拇朝上，慢落。', tip:'斜方别耸；抬到肩平就够。'}
-  ],
-  rehearseUp: [
-    {n:'空杆推胸', d:'15 次', how:'轻重量，肩胛后缩下压，推起不锁死。', tip:'找轨迹；肩别前顶。'},
-    {n:'空杆推举', d:'15 次', how:'坐姿或站姿，推起过头，核心收紧。', tip:'别仰头；肘别打太开。'},
-    {n:'轻高位下拉', d:'15 次', how:'半握，肩胛先下沉再拉，拉到锁骨附近。', tip:'别后仰借力；颈别前伸。'},
-    {n:'轻侧平举', d:'15 次', how:'最轻的哑铃或空手，中束发力。', tip:'不耸肩，不甩。'},
-    {n:'轻弯举', d:'15 次', how:'手肘固定体侧，只动小臂，慢起慢落。', tip:'手肘别前后晃。'}
-  ],
-  stretchUp: [
-    {n:'门框胸拉伸', d:'每侧 30 秒', how:'手肘屈 90° 贴门框，身体前倾，换不同高度各做一次。', tip:'肩前侧有刺痛就停，别硬压。'},
-    {n:'背阔肌拉伸', d:'30 秒/侧', how:'抓器械或门框，屁股后坐，手臂伸直，侧腰拉长。', tip:'别塌腰。'},
-    {n:'后肩拉伸', d:'每侧 30 秒', how:'手臂横过胸前，另一手压肘往身体带。', tip:'肩别耸起来。'},
-    {n:'三头过头拉伸', d:'每侧 30 秒', how:'一手举过头屈肘，另一手压手肘，轻向后下。', tip:'别按压颈部。'},
-    {n:'二头靠墙拉伸', d:'每侧 30 秒', how:'手掌撑墙手指朝下，手肘伸直，身体慢慢转开。', tip:'手腕压力大就减小角度。'},
-    {n:'前臂拉伸', d:'每侧 20 秒', how:'手臂伸直，一手把手掌往下压；再掌心朝上往下压。', tip:'肘别屈。'},
-    {n:'颈侧拉伸', d:'每侧 15 秒', how:'头轻往一侧压，肩下沉。', tip:'用手轻压即可；别绕圈。'},
-    {n:'墙角胸小肌拉伸', d:'每侧 30 秒', how:'前臂贴墙角，手肘略高于肩，身体前倾。', tip:'肩前侧有痛就降低角度。'},
-    {n:'上斜方拉伸', d:'每侧 20 秒', how:'头侧倾，手轻放头顶，另一手往下沉。', tip:'轻，别拉痛；别同时转头。'}
-  ],
-  core: [
-    {n:'死虫', d:'每侧 10 次', how:'仰卧，腰贴地，对侧手脚同时伸出，慢慢收回。', tip:'腰离地就是做快了；呼气伸。'},
-    {n:'卷腹', d:'15 次', how:'仰卧屈膝，手放胸前，只卷上背，不拉脖子。', tip:'别起身坐直；下巴别抵胸。'},
-    {n:'平板支撑', d:'45 秒 ×2', how:'肘在肩下，身体一条线，屁股别抬太高。', tip:'腰塌就停；正常呼吸。'},
-    {n:'侧桥', d:'每侧 30 秒', how:'肘撑侧卧，髋顶起，身体一条线。', tip:'肩别塌；可屈膝降低难度。'},
-    {n:'悬垂举腿', d:'8 次', how:'吊杠，腿屈膝抬起，控制回落，别晃。', tip:'握力不够就用罗马椅。'},
-    {n:'俄罗斯转体', d:'每侧 10 次', how:'坐姿后倾，双脚可落地，双手抱物左右转。', tip:'转的是肩，不是手甩；腰不舒服就停。'}
-  ]
+const C = {
+  c1:{n:'椭圆机', d:'5 分钟', how:'阻力 3-5，步频 50-60，手臂跟着推。', tip:'微微出汗、还能正常说话就行。'},
+  c2:{n:'动感单车', d:'5 分钟', how:'座椅调到髋高，阻力低，踏频 80 左右。', tip:'膝盖对准脚尖，别左右晃。'},
+  c3:{n:'跑步机快走', d:'5 分钟', how:'坡度 2-4，速度 4.5-5.5，摆臂自然。', tip:'别抓扶手，抓着就是走太快。'},
+  c4:{n:'划船机', d:'3 分钟', how:'腿-髋-手发力，回程手-髋-腿，阻力 3-4。', tip:'腰别塌；慢一点更有效。'},
+  c5:{n:'开合跳', d:'2×20 次', how:'落地轻，膝盖微屈缓冲。', tip:'膝有不适就换成左右点步。'},
+
+  j1:{n:'肩绕环', d:'前后各 10 圈', how:'手臂自然下垂，小幅画圈，先前再后。', tip:'慢，别甩；幅度小也有效。'},
+  j2:{n:'棒状肩绕环', d:'前后各 10 次', how:'双手宽握杆或弹力带，从头前绕到背后再绕回。', tip:'绕不过去就加宽握距。'},
+  j3:{n:'弹力带外旋', d:'每侧 15 次', how:'手肘夹紧体侧屈 90°，小臂向外打开 45°，慢回。', tip:'手腕别下垂；感觉肩后侧，不是斜方。'},
+  j4:{n:'胸椎开书式', d:'每侧 8 次', how:'侧躺屈膝，上侧手臂向后打开画弧，眼睛跟手。', tip:'膝盖并拢不动。'},
+  j5:{n:'门框胸动态', d:'每侧 8 次', how:'手肘贴门框，身体轻前倾再回。', tip:'轻一点，别拉到痛。'},
+  j6:{n:'猫牛式', d:'10 次', how:'四点跪姿，吸气塌腰抬头，呼气拱背低头。', tip:'配呼吸，慢。'},
+  j7:{n:'髋绕环', d:'每侧 10 圈 · 正反各一遍', how:'扶器械站，抬腿屈膝约 90°，由前向外画最大圈。', tip:'身体别晃；圈要慢、要大。'},
+  j8:{n:'90/90 髋转换', d:'每侧 8 次', how:'坐地，前腿 90°、后腿 90°，左右交替翻转膝盖。', tip:'膝盖尽量贴地。'},
+  j9:{n:'踝关节背屈', d:'每侧 10 次', how:'面对墙，脚尖离墙 10cm，膝盖往墙顶，脚跟不离地。', tip:'碰不到墙就把脚挪近；踝不够，深蹲会膝内扣。'},
+  j10:{n:'肘绕环', d:'前后各 10 圈', how:'屈肘，小臂画圈，幅度小、慢。', tip:'别甩；肘有不适就减小到点动。'},
+  j11:{n:'腕绕环', d:'前后各 10 圈', how:'十指轻握，手腕画圈。', tip:'慢；腕有旧伤就轻一点。'},
+  j12:{n:'最伟大拉伸', d:'每侧 6 次', how:'弓步前腿屈膝，同侧手肘落地，另一手向天打开。', tip:'后腿伸直。'},
+  j13:{n:'颈部活动', d:'各 5 次', how:'低头、抬头、侧倾、转头，慢速小幅。', tip:'别大圈绕颈！'},
+
+  a1:{n:'肩胛俯卧撑', d:'10 次', how:'俯卧撑起始位，手臂伸直，只让肩胛内收下压再撑开。', tip:'肘别弯；幅度很小。'},
+  a2:{n:'肩胛后缩', d:'15 次', how:'站直，双臂下垂，肩胛往后往下夹，停 2 秒再放松。', tip:'别耸肩；只动肩胛。'},
+  a3:{n:'弹力带面拉（轻）', d:'15 次', how:'滑轮约额头高，掌心朝外，拉向额头，末端大臂外旋。', tip:'手肘略抬，不耸肩；只做激活。'},
+  a4:{n:'YTW 伸展', d:'每个字母 8 次', how:'俯身或靠墙，手臂依次摆 Y、T、W，慢起慢落。', tip:'肩别耸；感受上背。'},
+  a5:{n:'轻侧平举（空手）', d:'15 次', how:'手臂侧抬到肩高，拇朝上，慢落。', tip:'斜方别耸。'},
+  a6:{n:'空手弯举', d:'15 次', how:'手肘固定体侧，只动小臂，慢起慢落。', tip:'手肘别前后晃。'},
+  a7:{n:'轻绳索/弹力带下压', d:'15 次', how:'轻阻力，手肘夹体侧，只让小臂往下压。', tip:'别用体重压；肘别张。'},
+  a8:{n:'弹力带蚌式', d:'每侧 15 次', how:'侧躺屈膝 45°，脚跟并拢，膝盖打开停 1 秒慢回。', tip:'骨盆别后翻。'},
+  a9:{n:'弹力带侧向走', d:'每侧 10 步', how:'弹力带套膝上，半蹲横向迈步。', tip:'膝盖别内扣。'},
+  a10:{n:'自重臀桥', d:'15 次', how:'仰卧屈膝，脚跟发力顶起，顶点夹臀停 1-2 秒。', tip:'别用腰硬顶。'},
+  a11:{n:'侧卧抬腿', d:'每侧 15 次', how:'侧躺，上腿伸直向上抬，脚尖朝前，慢起慢落。', tip:'别转髋、别甩。'},
+  a12:{n:'徒手髋铰链', d:'10 次 ×2', how:'膝微屈固定，屁股后推，背挺直，再髋推回。', tip:'是后推不是下蹲。'},
+
+  r1:{n:'空杆推胸', d:'15 次', how:'轻重量，肩胛后缩下压，推起不锁死。', tip:'找轨迹；肩别前顶。'},
+  r2:{n:'轻高位下拉', d:'15 次', how:'半握，肩胛先下沉再拉，拉到锁骨附近。', tip:'别后仰借力。'},
+  r3:{n:'空杆推举', d:'15 次', how:'坐姿或站姿，推起过头，核心收紧。', tip:'别仰头；肘别打太开。'},
+  r4:{n:'轻弯举', d:'15 次', how:'哑铃或空杆，手肘固定。', tip:'别甩。'},
+  r5:{n:'轻绳索臂屈伸', d:'15 次', how:'肘夹紧，小臂下压到底再回 90°。', tip:'肘不动。'},
+  r6:{n:'自重深蹲', d:'15 次', how:'蹲到大腿接近平行，膝跟脚尖方向。', tip:'脚掌别离地。'},
+  r7:{n:'器械倒蹬（空载）', d:'15 次', how:'腰贴靠垫，脚踩中间偏下，推起不锁死。', tip:'下放时屁股别卷起来。'},
+  r8:{n:'哈克反向（轻）', d:'12 次', how:'背贴垫，脚踩偏上，蹲到大腿平行。', tip:'脚别踩太靠下。'},
+  r9:{n:'站姿提踵', d:'20 次', how:'脚跟抬起停 1 秒再落。', tip:'别弹。'},
+
+  s1:{n:'门框胸拉伸', d:'每侧 30 秒', how:'手肘屈 90° 贴门框，身体前倾，换不同高度各做一次。', tip:'肩前侧有刺痛就停。'},
+  s2:{n:'墙角胸小肌拉伸', d:'每侧 30 秒', how:'前臂贴墙角，手肘略高于肩，身体前倾。', tip:'肩前痛就降低角度。'},
+  s3:{n:'背阔肌拉伸', d:'每侧 30 秒', how:'抓器械或门框，屁股后坐，手臂伸直，侧腰拉长。', tip:'别塌腰。'},
+  s4:{n:'后肩拉伸', d:'每侧 30 秒', how:'手臂横过胸前，另一手压肘往身体带。', tip:'肩别耸。'},
+  s5:{n:'上斜方拉伸', d:'每侧 20 秒', how:'头侧倾，手轻放头顶，另一肩下沉。', tip:'轻，别拉痛；别同时转头。'},
+  s6:{n:'三角肌前束拉伸', d:'每侧 30 秒', how:'双手背后交扣，手臂往后下伸，胸口打开。', tip:'别塌腰。'},
+  s7:{n:'二头靠墙拉伸', d:'每侧 30 秒', how:'手掌撑墙手指朝下，手肘伸直，身体慢慢转开。', tip:'手腕压力大就减小角度。'},
+  s8:{n:'三头过头拉伸', d:'每侧 30 秒', how:'一手举过头屈肘，另一手压手肘，轻向后下。', tip:'别按压颈部。'},
+  s9:{n:'前臂拉伸', d:'每侧 20 秒', how:'手臂伸直，一手把掌心往下压；再掌心朝上往下压。', tip:'肘别屈。'},
+  s10:{n:'股四头拉伸', d:'每侧 30 秒', how:'扶墙，抓同侧脚踝往臀部带，膝盖并拢。', tip:'膝盖别外撇。'},
+  s11:{n:'站姿腘绳肌拉伸', d:'每侧 30 秒', how:'前腿伸直、脚尖回勾，屁股后坐，背挺直。', tip:'别弓背。'},
+  s12:{n:'坐姿臀肌拉伸（4 字）', d:'每侧 30 秒', how:'坐地一腿伸直，对侧脚踝架膝盖上，身体前倾。', tip:'背尽量直。'},
+  s13:{n:'靠墙小腿拉伸', d:'每侧 30 秒 ×2', how:'前脚掌踩墙、脚跟落地，身体前压；再做一组微屈膝。', tip:'脚跟别离地。'},
+  s14:{n:'跪姿髋屈肌拉伸', d:'每侧 30 秒', how:'单膝跪，骨盆后倾，身体略前移。', tip:'别塌腰前顶。'},
+  s15:{n:'蝴蝶式内收肌', d:'30 秒', how:'坐地脚掌相对，膝盖向两侧下压，背挺直。', tip:'手轻压，别蛮力。'},
+  s16:{n:'臀部仰卧拉伸', d:'每侧 30 秒', how:'仰卧，脚踝架对侧膝盖，双手抱大腿后拉向胸口。', tip:'头肩落地。'},
+  s17:{n:'婴儿式', d:'30 秒', how:'跪坐向前趴，手臂伸远，额头贴地。', tip:'膝盖不适就垫枕头。'},
+  s18:{n:'颈侧拉伸', d:'每侧 15 秒', how:'头轻往一侧压，肩下沉。', tip:'别绕圈。'}
 };
 
-const DAY = {
-  leg:  {name:'腿日', low:true,  act:2, mob:2, reh:2, st:5},
-  glute:{name:'臀腿日（臀主导）', low:true,  act:3, mob:2, reh:2, st:5},
-  push: {name:'胸背日', low:false, act:2, mob:2, reh:2, st:4},
-  arm:  {name:'肩+二头', low:false, act:2, mob:2, reh:3, st:5}
+const PARTS = {
+  chest:   {label:'胸',   mob:['j5','j1'],      act:['a1','j3'],            reh:['r1'],      st:['s1','s2']},
+  back:    {label:'背',   mob:['j4','j1'],      act:['a2','a3'],            reh:['r2'],      st:['s3','s4']},
+  shoulder:{label:'肩',   mob:['j1','j2','j3'], act:['a2','a4'],            reh:['r3','a5'], st:['s4','s6','s5']},
+  biceps:  {label:'二头', mob:['j10','j11'],    act:['a6'],                 reh:['r4'],      st:['s7','s9']},
+  triceps: {label:'三头', mob:['j10','j1'],     act:['a7'],                 reh:['r5'],      st:['s8','s9']},
+  legs:    {label:'腿',   mob:['j7','j9','j6'], act:['a8','a10','a12'],     reh:['r6','r7'], st:['s10','s11','s13','s14']},
+  glutes:  {label:'臀',   mob:['j7','j8'],      act:['a9','a11','a10'],     reh:['r7'],      st:['s12','s15','s16']}
 };
-let cur = 'leg';
-let store = {};
+
+const PRESETS = [
+  {k:'胸背', p:['chest','back']},
+  {k:'胸+二头', p:['chest','biceps']},
+  {k:'肩+二头', p:['shoulder','biceps']},
+  {k:'肩+三头', p:['shoulder','triceps']},
+  {k:'三头', p:['triceps']},
+  {k:'腿', p:['legs']},
+  {k:'臀腿', p:['glutes','legs']},
+  {k:'核心', p:['core']}
+];
+
+const CORE = [
+  {n:'死虫', d:'每侧 10 次', how:'仰卧，腰贴地，对侧手脚同时伸出，慢慢收回。', tip:'腰离地就是做快了。'},
+  {n:'卷腹', d:'15 次', how:'仰卧屈膝，手放胸前，只卷上背，不拉脖子。', tip:'别起身坐直。'},
+  {n:'平板支撑', d:'45 秒 ×2', how:'肘在肩下，身体一条线。', tip:'腰塌就停。'},
+  {n:'侧桥', d:'每侧 30 秒', how:'肘撑侧卧，髋顶起，身体一条线。', tip:'可屈膝降低难度。'},
+  {n:'悬垂举腿', d:'8 次', how:'吊杠，屈膝抬起，控制回落。', tip:'握力不够用罗马椅。'},
+  {n:'俄罗斯转体', d:'每侧 10 次', how:'坐姿后倾，双手抱物左右转。', tip:'转的是肩，不是甩手。'}
+];
+
+let sel = JSON.parse(localStorage.getItem('gymSel') || '["chest","back"]');
+let presetKey = localStorage.getItem('gymPreset') || '胸背';
+let dayPool = null;
 
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
-function pick(pool, n){ return shuffle(pool).slice(0, Math.min(n, pool.length)); }
-
-function card(x){
+function pick(a,n){ return shuffle(a).slice(0,Math.min(n,a.length)); }
+function card(id){
+  const x=C[id]; if(!x) return '';
   return `<details class="item"><summary><b>${x.n}</b><span class="dose">${x.d}</span></summary>
   <div class="body"><p>${x.how}</p>${x.tip?`<div class="tip">💡 ${x.tip}</div>`:''}</div></details>`;
 }
+function uniqPush(dst, arr, cap){ for(const id of arr){ if(dst.length>=cap) return; if(!dst.includes(id)) dst.push(id); } }
 
-function render(dayKey, fresh){
-  const cfg = DAY[dayKey];
-  if(dayKey==='core'){
-    document.getElementById('view').innerHTML =
-      `<div class="bar"><h2>🫀 核心动作（每次挑 3 个）</h2><button onclick="render('core',1)">🎲 换一组</button></div>`
-      + pick(P.core, 3).map(card).join('');
+function build(fresh){
+  const v=document.getElementById('view');
+  if(!sel.length){ v.innerHTML = `<div class="empty">上面选一个练法或部位，这里就会出热身和拉伸。</div>`; return; }
+  if(sel.includes('core') && sel.length===1){
+    const cs = shuffle(CORE).slice(0,3);
+    v.innerHTML = `<div class="bar"><h2>🫀 核心动作（挑 3 个）</h2><button onclick="build(1)">🎲 换一组</button></div>`
+      + cs.map(x=>`<details class="item"><summary><b>${x.n}</b><span class="dose">${x.d}</span></summary><div class="body"><p>${x.how}</p><div class="tip">💡 ${x.tip}</div></div></details>`).join('');
     return;
   }
-  if(dayKey==='all'){
-    const g = (title, arr) => `<div class="sec">${title}</div>` + arr.map(card).join('');
-    document.getElementById('view').innerHTML =
-      g('🫁 有氧升温', P.cardioLow) + g('🦵 下肢关节活动', P.mobilityLow) +
-      g('🍑 下肢激活', P.activateLow) + g('🏋️ 下肢动作预演', P.rehearseLow) +
-      g('🫧 上肢升温', P.cardioUp) + g('💪 上肢关节活动', P.mobilityUp) +
-      g('🎯 上肢激活', P.activateUp) + g('🏋️ 上肢动作预演', P.rehearseUp) +
-      g('🧘 下肢拉伸', P.stretchLow) + g('🧘 上肢拉伸', P.stretchUp) +
-      g('🫀 核心', P.core);
-    return;
+  if(fresh || !dayPool){
+    const parts = sel.filter(s=>PARTS[s]);
+    const mob=[], act=[], reh=[], st=[];
+    for(const p of parts){
+      const d=PARTS[p];
+      uniqPush(mob, pick(d.mob,2), 4);
+      uniqPush(act, pick(d.act,2), 4);
+      uniqPush(reh, pick(d.reh,1), 2);
+      uniqPush(st, pick(d.st,2), 6);
+    }
+    dayPool = {cardio: pick(['c1','c2','c3','c4'],1), mob, act, reh, st};
   }
-  const pre = cfg.low ? 'Low' : 'Up';
-  if(!store[dayKey] || fresh) {
-    store[dayKey] = {
-      cardio: pick(P['cardio'+pre],1),
-      mob: pick(P['mobility'+pre], cfg.mob),
-      act: pick(P['activate'+pre], cfg.act),
-      reh: pick(P['rehearse'+pre], cfg.reh),
-      st: pick(P['stretch'+pre], cfg.st)
-    };
-  }
-  const s = store[dayKey];
-  let h = `<div class="bar"><h2>${cfg.name}</h2><button onclick="render('${dayKey}',1)">🎲 换一组</button></div>`;
-  h += `<div class="sec">🫁 先升温</div>` + s.cardio.map(card).join('');
-  h += `<div class="sec">🦵 关节打开</div>` + s.mob.map(card).join('');
-  h += `<div class="sec">🍑 肌肉激活</div>` + s.act.map(card).join('');
-  h += `<div class="sec">🏋️ 动作预演</div>` + s.reh.map(card).join('');
-  h += `<div class="bar" style="margin-top:18px"><h2>🧘 练后拉伸</h2><button onclick="render('${dayKey}',1)">🎲 换一组</button></div>`;
-  h += s.st.map(card).join('');
-  document.getElementById('view').innerHTML = h;
+  const d=dayPool;
+  const name = sel.filter(s=>PARTS[s]).map(s=>PARTS[s].label).join('+');
+  let h = `<div class="bar"><h2>${name} · 约 8 分钟热身</h2><button onclick="build(1)">🎲 换一组</button></div>`;
+  h += `<div class="sec">🫁 先升温</div>` + d.cardio.map(card).join('');
+  h += `<div class="sec">🦵 关节 & 激活</div>` + d.mob.map(card).join('') + d.act.map(card).join('');
+  h += `<div class="sec">🏋️ 动作预演</div>` + d.reh.map(card).join('');
+  h += `<div class="bar" style="margin-top:18px"><h2>🧘 练后拉伸</h2><button onclick="build(1)">🎲 换一组</button></div>`;
+  h += d.st.map(card).join('');
+  v.innerHTML = h;
 }
 
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  cur = b.dataset.t;
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x===b));
-  window.scrollTo(0,0);
-  render(cur, true);
-});
-document.querySelector(`.tabs button[data-t="${cur}"]`).classList.add('on');
-render(cur, true);
+function drawChips(){
+  document.getElementById('chips').innerHTML = PRESETS.map(p=>
+    `<button data-p="${p.k}" class="${presetKey===p.k?'on':''}">${p.k}</button>`).join('')
+    + `<button data-p="自定义" class="${presetKey==='自定义'?'on':''}">自定义</button>`;
+  document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.p;
+    if(k==='自定义'){ presetKey='自定义'; }
+    else { presetKey=k; sel = PRESETS.find(p=>p.k===k).p.slice(); }
+    save(); drawChips(); drawParts(); build(1);
+  });
+}
+function drawParts(){
+  document.getElementById('parts').innerHTML = Object.entries(PARTS).map(([k,v])=>
+    `<button data-k="${k}" class="${sel.includes(k)?'on':''}">${v.label}</button>`).join('');
+  document.querySelectorAll('#parts button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;
+    if(sel.includes(k)) sel=sel.filter(x=>x!==k); else sel.push(k);
+    if(sel.includes(k) && sel.length>3) sel=[k];
+    presetKey='自定义'; save(); drawChips(); drawParts(); build(1);
+  });
+}
+function save(){ localStorage.setItem('gymSel',JSON.stringify(sel)); localStorage.setItem('gymPreset',presetKey); }
+
+drawChips(); drawParts(); build(1);
 </script>
 </body>
 </html>
