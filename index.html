@@ -32,6 +32,8 @@
   details.item summary::after { content:"+"; margin-left:auto; color:#6d6d78; font-size:18px; }
   details.item[open] summary::after { content:"–"; }
   .body { padding:0 14px 13px; color:#c6c6cf; font-size:14.5px; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:2px 0 12px; }
+  .shots img { width:100%; display:block; border-radius:10px; background:#fff; }
   .body ol { margin:0 0 8px; padding-left:20px; }
   .body ol li { margin-bottom:5px; }
   .feel { color:#a8c7a0; font-size:13.5px; margin-bottom:6px; }
@@ -152,19 +154,20 @@ let dayPool = null;
 
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function pick(a,n){ return shuffle(a).slice(0,Math.min(n,a.length)); }
-function body(x){
-  return `<ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol>`
+function body(x,id){
+  const shots = id ? `<div class="shots"><img src="img/${id}_0.jpg" loading="lazy" alt="${x.n}"><img src="img/${id}_1.jpg" loading="lazy" alt="${x.n}"></div>` : '';
+  return shots + `<ol>${x.s.map(t=>`<li>${t}</li>`).join('')}</ol>`
     + (x.f?`<div class="feel">✅ 应该感觉：${x.f}</div>`:'')
     + (x.tip?`<div class="tip">⚠️ ${x.tip}</div>`:'');
 }
 function card(id){
   const x=C[id]; if(!x) return '';
   return `<details class="item"><summary><b>${x.n}</b><span class="dose">${x.d}</span></summary>
-  <div class="body">${body(x)}</div></details>`;
+  <div class="body">${body(x,id)}</div></details>`;
 }
 function cardObj(x){
   return `<details class="item"><summary><b>${x.n}</b><span class="dose">${x.d}</span></summary>
-  <div class="body">${body(x)}</div></details>`;
+  <div class="body">${body(x,x.id)}</div></details>`;
 }
 function uniqPush(dst, arr, cap){ for(const id of arr){ if(dst.length>=cap) return; if(!dst.includes(id)) dst.push(id); } }
 
@@ -172,7 +175,7 @@ function build(fresh){
   const v=document.getElementById('view');
   if(!sel.length){ v.innerHTML = `<div class="empty">上面选一个练法或部位，这里就会出热身和拉伸。</div>`; return; }
   if(sel.includes('core') && sel.length===1){
-    const cs = shuffle(CORE).slice(0,3);
+    const cs = shuffle(CORE.map((x,i)=>({...x,id:'core'+i}))).slice(0,3);
     v.innerHTML = `<div class="bar"><h2>🫀 核心动作（挑 3 个）</h2><button onclick="build(1)">🎲 换一组</button></div>` + cs.map(cardObj).join('');
     return;
   }
