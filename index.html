@@ -50,7 +50,7 @@
 </head>
 <body>
 <h1>🏋️ 热身 · 拉伸速查</h1>
-<div class="sub">你和苏苏都能用 · 点开卡片看详细做法 · 每次可以「换一组」</div>
+<div class="sub">点开卡片看详细做法 · 每次可以「换一组」</div>
 
 <div class="tabs">
   <button data-t="leg">腿日</button>
@@ -161,10 +161,10 @@ const P = {
 };
 
 const DAY = {
-  leg:  {name:'腿日', who:'你和苏苏', low:true,  act:2, mob:2, reh:2, st:5},
-  glute:{name:'臀腿日', who:'以苏苏为主', low:true,  act:3, mob:2, reh:2, st:5},
-  push: {name:'胸背日', who:'你和苏苏', low:false, act:2, mob:2, reh:2, st:4},
-  arm:  {name:'肩+二头', who:'你和苏苏', low:false, act:2, mob:2, reh:3, st:5}
+  leg:  {name:'腿日', low:true,  act:2, mob:2, reh:2, st:5},
+  glute:{name:'臀腿日（臀主导）', low:true,  act:3, mob:2, reh:2, st:5},
+  push: {name:'胸背日', low:false, act:2, mob:2, reh:2, st:4},
+  arm:  {name:'肩+二头', low:false, act:2, mob:2, reh:3, st:5}
 };
 let cur = 'leg';
 let store = {};
@@ -207,7 +207,7 @@ function render(dayKey, fresh){
     };
   }
   const s = store[dayKey];
-  let h = `<div class="bar"><h2>${cfg.name} · ${cfg.who}</h2><button onclick="render('${dayKey}',1)">🎲 换一组</button></div>`;
+  let h = `<div class="bar"><h2>${cfg.name}</h2><button onclick="render('${dayKey}',1)">🎲 换一组</button></div>`;
   h += `<div class="sec">🫁 先升温</div>` + s.cardio.map(card).join('');
   h += `<div class="sec">🦵 关节打开</div>` + s.mob.map(card).join('');
   h += `<div class="sec">🍑 肌肉激活</div>` + s.act.map(card).join('');
