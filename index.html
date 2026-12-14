@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>热身 · 拉伸速查</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: #0d0d10; color: #ececf0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    padding: 18px 16px 60px; line-height: 1.7; font-size: 16px;
+  }
+  h1 { font-size: 20px; margin: 4px 0 16px; letter-spacing: .5px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  .tabs button {
+    padding: 11px 8px; border-radius: 12px; border: 1px solid #26262c;
+    background: #16161a; color: #b9b9c2; font-size: 14px; font-weight: 600;
+  }
+  .tabs button.on { background: #f0d9a8; color: #17171a; border-color: #f0d9a8; }
+  .panel { display: none; }
+  .panel.on { display: block; }
+  h2 { font-size: 15px; color: #f0d9a8; margin: 22px 0 10px; letter-spacing: .5px; }
+  h2:first-child { margin-top: 0; }
+  .item { background: #16161a; border: 1px solid #22222a; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+  .item b { display: block; font-size: 16px; margin-bottom: 3px; }
+  .item span { color: #9d9da8; font-size: 14px; }
+  .note { color: #8a8a94; font-size: 13px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #22222a; }
+</style>
+</head>
+<body>
+<h1>🏋️ 热身 · 拉伸速查</h1>
+
+<div class="tabs">
+  <button data-t="leg">腿日</button>
+  <button data-t="push">胸背日</button>
+  <button data-t="arm">肩+二头</button>
+  <button data-t="glute">臀腿日</button>
+</div>
+
+<div class="panel" id="leg">
+  <h2>🔥 热身（8-10 分钟）</h2>
+  <div class="item"><b>1. 椭圆机 / 单车 5 分钟</b><span>阻力低，微微出汗，别练到累</span></div>
+  <div class="item"><b>2. 髋绕环 每侧 10 圈（正反各一遍）</b><span>扶住器械，抬腿画大圈，身体别晃</span></div>
+  <div class="item"><b>3. 踝关节背屈 每侧 10 次</b><span>面对墙脚尖离墙 10cm，膝盖碰墙，脚跟不离地</span></div>
+  <div class="item"><b>4. 弹力带蚌式 每侧 15 次</b><span>侧躺脚并拢，只开膝盖，臀外侧发力</span></div>
+  <div class="item"><b>5. 自重臀桥 15 次</b><span>脚跟发力，顶点夹臀停 1-2 秒</span></div>
+  <div class="item"><b>6. 徒手髋铰链 10 次 ×2</b><span>膝盖微屈，屁股往后推，背挺直</span></div>
+  <div class="item"><b>7. 自重深蹲 15 次</b><span>蹲到大腿平行，膝盖跟脚尖方向</span></div>
+  <div class="item"><b>8. 倒蹬空载 15 次</b><span>找轨迹和脚位，腰贴紧靠垫</span></div>
+  <h2>🧘 拉伸（每侧 30 秒 ×2）</h2>
+  <div class="item"><b>股四头</b><span>抓同侧脚踝往臀部带，膝盖并拢</span></div>
+  <div class="item"><b>腘绳肌</b><span>前腿伸直脚尖回勾，屁股后坐，背挺直</span></div>
+  <div class="item"><b>臀肌（4 字）</b><span>坐地，脚踝架对侧膝上，身体前倾</span></div>
+  <div class="item"><b>小腿</b><span>靠墙，脚跟落地；再做一组微屈膝</span></div>
+  <div class="item"><b>髋屈肌</b><span>单膝跪地，骨盆后倾，身体略前移</span></div>
+</div>
+
+<div class="panel" id="push">
+  <h2>🔥 热身（6-8 分钟）</h2>
+  <div class="item"><b>1. 椭圆机 / 单车 4 分钟</b><span>阻力低，微微出汗</span></div>
+  <div class="item"><b>2. 肩绕环 前后各 10 圈</b><span>小幅度，慢，别甩</span></div>
+  <div class="item"><b>3. 弹力带外旋 每侧 15 次</b><span>手肘夹紧体侧，小臂外旋，热肩袖</span></div>
+  <div class="item"><b>4. 肩胛俯卧撑 10 次</b><span>手臂不动，只让肩胛收起放开</span></div>
+  <div class="item"><b>5. 弹力带面拉 15 次</b><span>先把肩后束叫醒</span></div>
+  <div class="item"><b>6. 空杆推胸 15 次</b><span>找轨迹，别锁死</span></div>
+  <h2>🧘 拉伸（每侧 20-30 秒）</h2>
+  <div class="item"><b>门框胸拉伸</b><span>手肘贴门框，身体前倾，胸前打开</span></div>
+  <div class="item"><b>三头过头</b><span>手举过头，另一手压手肘</span></div>
+  <div class="item"><b>背阔肌</b><span>抓器械弯腰，屁股后坐</span></div>
+  <div class="item"><b>后肩</b><span>手臂横过胸前，另一手压肘</span></div>
+  <div class="item"><b>颈侧</b><span>头轻往一侧压，肩别耸</span></div>
+</div>
+
+<div class="panel" id="arm">
+  <h2>🔥 热身（8 分钟）</h2>
+  <div class="item"><b>1. 椭圆机 / 单车 4 分钟</b><span>微微出汗</span></div>
+  <div class="item"><b>2. 肩绕环 前后各 10 圈</b><span>先前再后，慢</span></div>
+  <div class="item"><b>3. 弹力带外旋 每侧 15 次</b><span>手肘夹体侧，45° 外旋</span></div>
+  <div class="item"><b>4. 肩胛后缩 15 次</b><span>双臂下垂，肩胛往后往下夹，停 2 秒</span></div>
+  <div class="item"><b>5. 空杆推举 15 次</b><span>轻重量找轨迹，别锁死</span></div>
+  <div class="item"><b>6. 轻侧平举 15 次</b><span>2-5lbs 或空手，感受中束</span></div>
+  <div class="item"><b>7. 轻弯举 15 次</b><span>手肘固定，只动小臂</span></div>
+  <h2>🧘 拉伸（每侧 25-30 秒 ×2）</h2>
+  <div class="item"><b>三角肌前束</b><span>双手背后交扣，手臂往后下伸，胸口打开</span></div>
+  <div class="item"><b>三角肌后束</b><span>手臂横过胸前，另一手压肘</span></div>
+  <div class="item"><b>二头肌</b><span>手掌撑墙手指朝下，身体转开，手臂伸直</span></div>
+  <div class="item"><b>三头肌</b><span>手举过头，屈肘，另一手往下压</span></div>
+  <div class="item"><b>胸大肌（门框）</b><span>手肘贴门框，身体前倾</span></div>
+  <div class="item"><b>颈侧</b><span>头往一侧轻压，肩别耸</span></div>
+  <div class="item"><b>前臂</b><span>手臂伸直，把掌心往下压</span></div>
+</div>
+
+<div class="panel" id="glute">
+  <h2>🔥 热身（8 分钟）</h2>
+  <div class="item"><b>1. 椭圆机 / 单车 5 分钟</b><span>微微出汗</span></div>
+  <div class="item"><b>2. 髋绕环 每侧 10 圈</b><span>正反各一遍</span></div>
+  <div class="item"><b>3. 踝关节背屈 每侧 10 次</b><span>膝盖碰墙，脚跟不离地</span></div>
+  <div class="item"><b>4. 弹力带蚌式 每侧 15 次</b><span>臀外侧发力</span></div>
+  <div class="item"><b>5. 自重臀桥 15 次</b><span>顶点夹臀停 1 秒</span></div>
+  <div class="item"><b>6. 徒手髋铰链 10 次</b><span>屁股后推，感受腘绳</span></div>
+  <div class="item"><b>7. 倒蹬空载 15 次</b><span>第一次用这台，先找感觉</span></div>
+  <h2>🧘 拉伸（每侧 30 秒 ×2）</h2>
+  <div class="item"><b>股四头</b><span>抓脚踝往臀部带</span></div>
+  <div class="item"><b>腘绳肌</b><span>前腿伸直，脚尖回勾，屁股后坐</span></div>
+  <div class="item"><b>臀肌（4 字）</b><span>坐地，脚踝架膝，身体前倾</span></div>
+  <div class="item"><b>小腿</b><span>靠墙，脚跟落地</span></div>
+  <div class="item"><b>髋屈肌</b><span>单膝跪地，骨盆后倾</span></div>
+</div>
+
+<div class="note">拉到“紧但不疼”就停，别弹震；呼吸别憋。<br>练前别做静态拉伸，练后做。</div>
+
+<script>
+  const btns = document.querySelectorAll('.tabs button');
+  const panels = document.querySelectorAll('.panel');
+  function show(t) {
+    btns.forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    panels.forEach(p => p.classList.toggle('on', p.id === t));
+    localStorage.setItem('gymTab', t);
+  }
+  btns.forEach(b => b.onclick = () => show(b.dataset.t));
+  show(localStorage.getItem('gymTab') || 'leg');
+</script>
+</body>
+</html>
